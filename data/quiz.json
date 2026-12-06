@@ -1,6 +1,6 @@
 [
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "Who refused to bow to Adam?",
     "options": [
       "Iblis",
@@ -10,7 +10,7 @@
     "answer": 0
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "What did Musa strike to get water?",
     "options": [
       "A tree",
@@ -20,7 +20,7 @@
     "answer": 1
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "How many springs came out?",
     "options": [
       "7",
@@ -30,7 +30,7 @@
     "answer": 2
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "What colour was the cow?",
     "options": [
       "Yellow",
@@ -40,7 +40,7 @@
     "answer": 0
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "Between which hills did Hajar run?",
     "options": [
       "Uhud and Hira",
@@ -50,12 +50,82 @@
     "answer": 1
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "question": "What did Ibrahim and Ismail say while building the Ka`bah?",
     "options": [
       "\"Our Lord, accept this from us\"",
       "\"We are tired\"",
       "\"Let us rest\""
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "All of these stories and duas come from the Tafsir of which Surah?",
+    "options": [
+      "Surah Al-Fatihah",
+      "Surah Al-Baqarah",
+      "Surah Yasin"
+    ],
+    "answer": 1
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "What test did Talut give his army at the river?",
+    "options": [
+      "Take only one handful of water",
+      "Swim across fast",
+      "Carry heavy stones"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "Who defeated the giant Jalut?",
+    "options": [
+      "Talut",
+      "Dawud",
+      "Ibrahim"
+    ],
+    "answer": 1
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "Ibrahim told the proud king to bring the sun from the…",
+    "options": [
+      "East",
+      "North",
+      "West"
+    ],
+    "answer": 2
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "How long did the man stay before Allah raised him?",
+    "options": [
+      "10 days",
+      "100 years",
+      "1 year"
+    ],
+    "answer": 1
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "How many birds did Ibrahim call back to life?",
+    "options": [
+      "4",
+      "7",
+      "2"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "question": "Which words are \"a treasure of Paradise\"?",
+    "options": [
+      "La hawla wa la quwwata illa billah",
+      "Subhanallah only",
+      "Good morning"
     ],
     "answer": 0
   }

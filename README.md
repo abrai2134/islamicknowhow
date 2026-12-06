@@ -17,13 +17,18 @@ When you save a change on GitHub, Render updates the website by itself in a minu
 2. Copy one whole block from `{` to `}`, paste it after the last block, and put a **comma** between blocks.
 3. Change the text. Click **Commit changes**.
 
+Every item also has `"surah"` (e.g. `"Al-Baqarah"`) and `"ayah"` (e.g. `"246–248"`). These show as a
+badge "Surah Al-Baqarah · Ayah 246–248" so kids know which part of the Qur'an each lesson comes from.
+
 Use the **same `book` name** for everything from one PDF volume. When there are two or more
 book names, the site shows book buttons so kids can choose.
 
 ### Story template
 ```json
 {
-  "book": "Tafsir Ibn Kathir — Vol. 6",
+  "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+  "surah": "Al-Baqarah",
+  "ayah": "249",
   "scene": "ship",
   "color": "#2ba3c9",
   "prophet": "Prophet Nuh",
@@ -42,12 +47,17 @@ book names, the site shows book buttons so kids can choose.
 **Scenes you can use:** `adam` (garden), `sea` (sea opening), `clouds` (clouds & manna),
 `springs` (water from rock), `cow`, `zamzam` (Safa & Marwah), `kaaba` (building),
 `yaqub` (tent & 12 stars), `ship` (ark in storm), `fire` (fire turning to flowers),
-`whale` (under the sea), `well` (desert well), `night` (starry night, the default).
+`whale` (under the sea), `well` (desert well), `near` (night hills with dhikr rising),
+`tabut` (glowing box), `river` (river & one handful), `sling` (stone & giant armour),
+`sun` (sunrise east/west), `ruins` (town rebuilt), `birds` (four birds on hills),
+`night` (starry night, the default).
 
 ### Dua template
 ```json
 {
-  "book": "Tafsir Ibn Kathir — Vol. 6",
+  "book": "Surah Al-Anbiya",
+  "surah": "Al-Anbiya",
+  "ayah": "87",
   "color": "#2ba3c9",
   "prophet": "Prophet Yunus",
   "title": "Dua in times of difficulty",
@@ -63,7 +73,7 @@ book names, the site shows book buttons so kids can choose.
 `answer` is the position of the right option, counting from **0** (first option = 0).
 ```json
 {
-  "book": "Tafsir Ibn Kathir — Vol. 6",
+  "book": "Al-Baqarah Part 2 (Ayah 186–286)",
   "question": "What did Nuh build?",
   "options": ["A house", "An ark", "A tower"],
   "answer": 1

@@ -1,6 +1,6 @@
 [
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "adam",
     "color": "#5bb36a",
     "prophet": "Prophet Adam",
@@ -13,10 +13,12 @@
       "Adam and Hawwa lived in Paradise and could eat from everything except one tree. Shaytan tricked them, and they ate from it. They felt very sorry and asked Allah to forgive them, and Allah, the Most Merciful, forgave them."
     ],
     "lesson": "When we make a mistake, we say sorry to Allah quickly, just like Adam. Pride is what Iblis did — we stay humble.",
-    "ask": "Who refused to bow down, and why?"
+    "ask": "Who refused to bow down, and why?",
+    "surah": "Al-Baqarah",
+    "ayah": "30–37"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "sea",
     "color": "#2ba3c9",
     "prophet": "Prophet Musa",
@@ -29,10 +31,12 @@
       "The believers walked safely across. When Pharaoh's army followed, the water came back together. Allah saved the believers."
     ],
     "lesson": "When things look impossible, Allah can open a way. We trust Him and keep going.",
-    "ask": "What did Musa strike the sea with?"
+    "ask": "What did Musa strike the sea with?",
+    "surah": "Al-Baqarah",
+    "ayah": "49–50"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "clouds",
     "color": "#ff9f45",
     "prophet": "Prophet Musa",
@@ -45,10 +49,12 @@
       "Allah told them: \"Eat from the good things We have given you.\" But some were ungrateful, and that only hurt themselves."
     ],
     "lesson": "Every meal is a gift from Allah. We say Alhamdulillah and never waste food.",
-    "ask": "Name the two foods Allah sent from the sky."
+    "ask": "Name the two foods Allah sent from the sky.",
+    "surah": "Al-Baqarah",
+    "ayah": "57"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "springs",
     "color": "#4fc3e8",
     "prophet": "Prophet Musa",
@@ -61,10 +67,12 @@
       "Allah said: \"Eat and drink of what Allah has provided, and do not spread mischief on the earth.\""
     ],
     "lesson": "Allah answers dua. When we need something, we ask Him first.",
-    "ask": "How many springs came out of the rock?"
+    "ask": "How many springs came out of the rock?",
+    "surah": "Al-Baqarah",
+    "ayah": "60"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "cow",
     "color": "#f2c12e",
     "prophet": "Prophet Musa",
@@ -77,10 +85,12 @@
       "They touched the dead man with a part of the cow. By Allah's power he came back to life and named the one who killed him."
     ],
     "lesson": "When Allah gives us a command, we obey right away, without making excuses.",
-    "ask": "What colour was the cow?"
+    "ask": "What colour was the cow?",
+    "surah": "Al-Baqarah",
+    "ayah": "67–73"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "zamzam",
     "color": "#ff7a59",
     "prophet": "Prophet Ibrahim, Hajar and baby Ismail",
@@ -93,10 +103,12 @@
       "An angel struck the ground and water gushed out — the well of Zamzam! Birds came to the water, a tribe came to live there, and Makkah began."
     ],
     "lesson": "Hajar trusted Allah AND worked hard. Tawakkul means trusting Allah while doing our best.",
-    "ask": "How many times did Hajar run between Safa and Marwah?"
+    "ask": "How many times did Hajar run between Safa and Marwah?",
+    "surah": "Al-Baqarah",
+    "ayah": "125–129"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "kaaba",
     "color": "#d7a437",
     "prophet": "Prophet Ibrahim and Prophet Ismail",
@@ -109,10 +121,12 @@
       "While building, they kept saying: \"Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.\""
     ],
     "lesson": "Children can help their parents do good deeds. And after doing good, we ask Allah to accept it.",
-    "ask": "Who handed the stones to Ibrahim?"
+    "ask": "Who handed the stones to Ibrahim?",
+    "surah": "Al-Baqarah",
+    "ayah": "125–129"
   },
   {
-    "book": "Tafsir Ibn Kathir — Vol. 5 (Al-Baqarah 1–185)",
+    "book": "Al-Baqarah Part 1 (Ayah 1–185)",
     "scene": "yaqub",
     "color": "#b07ad0",
     "prophet": "Prophet Ibrahim and Prophet Yaqub",
@@ -125,6 +139,134 @@
       "They answered: \"We will worship your God, the God of your fathers Ibrahim, Ismail and Ishaq — One God — and to Him we submit.\""
     ],
     "lesson": "The best gift parents give children is love for Allah. The Prophets cared most that their children stay on Islam.",
-    "ask": "What did Yaqub ask his sons before he died?"
+    "ask": "What did Yaqub ask his sons before he died?",
+    "surah": "Al-Baqarah",
+    "ayah": "130–133"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "186",
+    "scene": "near",
+    "color": "#7a8cff",
+    "prophet": "Prophet Muhammad ﷺ",
+    "title": "Allah Is Always Near",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 1–4",
+    "steps": [
+      "Allah says in Surah Al-Baqarah: \"When My servants ask you about Me, I am near. I answer the call of the one who calls Me.\"",
+      "On a journey, the Companions shouted \"Allahu Akbar\" very loudly whenever they climbed a hill. The Prophet ﷺ told them gently: you are not calling someone who is deaf or far away. The One you call hears everything and is closer to you than anyone.",
+      "Then he taught Abu Musa \"a treasure from the treasures of Paradise\": La hawla wa la quwwata illa billah — there is no power and no strength except with Allah.",
+      "The Prophet ﷺ said every good dua is answered in one of three ways: Allah gives it now, saves it as a reward for the Hereafter, or keeps a harm away from us. So we never give up making dua."
+    ],
+    "lesson": "Allah hears even our quiet, whispered duas. We keep asking Him and never say \"my dua was not answered\".",
+    "ask": "What are the three ways Allah answers our dua?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "246–248",
+    "scene": "tabut",
+    "color": "#d7a437",
+    "prophet": "Prophet Shamwil (Samuel) and King Talut",
+    "title": "A King Chosen by Allah",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 232–239",
+    "steps": [
+      "Long after Musa, the Children of Israel disobeyed Allah. Enemies took their land and even the Tabut, a special box they had kept since Musa's time.",
+      "They asked their Prophet, Shamwil: \"Appoint a king for us and we will fight in Allah's cause.\" Allah chose Talut, a man who was not rich.",
+      "Some people complained: \"How can he be king? He has no wealth!\" Their Prophet said: Allah chose him, and gave him more knowledge and strength than you. Allah gives His kingdom to whom He wills.",
+      "The sign of Talut's kingship: angels brought back the Tabut! Inside was Sakinah — peace and calm from Allah — and things left by Musa and Harun, such as Musa's staff."
+    ],
+    "lesson": "Allah looks at knowledge and good character, not money. We respect people for their goodness, not their wealth.",
+    "ask": "Why did some people complain about Talut becoming king?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "249",
+    "scene": "river",
+    "color": "#3fb5e0",
+    "prophet": "King Talut and his army",
+    "title": "The River Test",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 240–242",
+    "steps": [
+      "Talut set out with his army. He told them: \"Allah will test you with a river. Whoever drinks from it is not with me — except one handful scooped in the hand.\"",
+      "The soldiers were hot and thirsty. Most of them drank and drank. Only a few obeyed and took just one handful.",
+      "Ibn Abbas said: those who took one handful had their thirst quenched, but those who gulped stayed thirsty! Only the obedient ones — about 313 — crossed the river with Talut, the same number as the Muslims at the Battle of Badr.",
+      "Some said: \"We cannot beat Jalut and his huge army today!\" But the strong believers said: \"How often has a small group beaten a big army by Allah's permission. Allah is with the patient.\""
+    ],
+    "lesson": "Self-control is a kind of sabr (patience), just like when we fast. A little, with obedience, is better than a lot without it.",
+    "ask": "How much water were the soldiers allowed to take?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "250–252",
+    "scene": "sling",
+    "color": "#c0703a",
+    "prophet": "Prophet Dawud",
+    "title": "Young Dawud and Giant Jalut",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 242–245",
+    "steps": [
+      "The small army of believers came face to face with Jalut (Goliath), a giant warrior, and his enormous army.",
+      "They raised their hands and made dua: \"Our Lord, pour patience on us, make our feet firm, and help us against the disbelieving people.\"",
+      "By Allah's permission they won! Young Dawud killed Jalut — reports say with a single stone from his sling.",
+      "Allah later gave Dawud the kingdom and prophethood, and taught him wisdom and many other things."
+    ],
+    "lesson": "Victory comes from Allah, not from being big or many. When we are scared, we make dua and stay firm.",
+    "ask": "What three things did the believers ask Allah for before the battle?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "258",
+    "scene": "sun",
+    "color": "#ff9f45",
+    "prophet": "Prophet Ibrahim",
+    "title": "Ibrahim and the Proud King",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 270–273",
+    "steps": [
+      "King Nimrod ruled for a very long time. Power made him so proud that he claimed to be a god himself.",
+      "Ibrahim told him: \"My Lord is the One who gives life and causes death.\" Nimrod boasted: \"I give life and cause death too!\"",
+      "So Ibrahim said: \"Allah brings the sun up from the east. Bring it up from the west!\"",
+      "The proud king was left speechless — he had no answer. Allah does not guide people who are proud and unjust."
+    ],
+    "lesson": "Allah controls the sun, the moon and every life. No person is like Allah, however powerful they look.",
+    "ask": "From which direction does Allah make the sun rise?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "259",
+    "scene": "ruins",
+    "color": "#9b7a55",
+    "prophet": "Uzayr (a righteous man)",
+    "title": "100 Years Later",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 274–278",
+    "steps": [
+      "A man passed by a town that was completely ruined — its roofs and walls had fallen down. Ali bin Abi Talib said this man was Uzayr. He wondered: \"How will Allah ever bring this back to life?\"",
+      "Allah made him die for 100 years, then brought him back to life. He was asked: \"How long did you stay?\" He said: \"A day, or part of a day.\"",
+      "\"No — 100 years! Look at your food and drink: they have not changed.\" His figs, grapes and juice were still fresh. \"Now look at your donkey\" — it was only scattered bones.",
+      "While he watched, Allah brought the bones together and covered them with flesh, and the donkey stood up. The town had been rebuilt and was full of people. He said: \"Now I know that Allah is able to do all things.\""
+    ],
+    "lesson": "Allah can bring life back. That is how He will raise everyone on the Day of Resurrection.",
+    "ask": "How long did the man stay before Allah raised him?"
+  },
+  {
+    "book": "Al-Baqarah Part 2 (Ayah 186–286)",
+    "surah": "Al-Baqarah",
+    "ayah": "260",
+    "scene": "birds",
+    "color": "#5bb36a",
+    "prophet": "Prophet Ibrahim",
+    "title": "Ibrahim and the Four Birds",
+    "source": "Tafsir Ibn Kathir Vol. 6, pages 278–282",
+    "steps": [
+      "Ibrahim asked: \"My Lord, show me how You give life to the dead.\" Allah asked: \"Do you not believe?\" He said: \"Yes, I do — but I want my heart to be at peace.\"",
+      "Allah told him to take four birds, cut them into pieces, and put a part on each of several hills, keeping their heads in his hand.",
+      "Then Ibrahim called them. The pieces flew together and each bird came rushing back to him, alive!",
+      "Each bird took only its own head from Ibrahim's hand. Ibn Abbas said this was the most hope-giving ayah in the whole Qur'an."
+    ],
+    "lesson": "It is good to ask questions that make our faith stronger. Allah is All-Mighty and All-Wise.",
+    "ask": "How many birds did Ibrahim call back?"
   }
 ]

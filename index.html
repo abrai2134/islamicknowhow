@@ -43,7 +43,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div>
    <div class="bism ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
    <h1>Stories &amp; Duas of the Prophets</h1>
-   <p>Little lessons for little hearts, taken from <b>Tafsir Ibn Kathir</b>. Tap a story, press <b>Next</b>, and learn the duas the Prophets made to Allah.</p>
+   <p>Little lessons for little hearts from <b>Surah Al-Baqarah</b>, explained in <b>Tafsir Ibn Kathir</b>. Tap a story, press <b>Next</b>, and learn the duas the Prophets made to Allah.</p>
    <span class="pill" id="pS">Stories</span><span class="pill" id="pD">Duas</span><span class="pill" id="pQ">Quick quiz</span>
    <div class="books" id="books" aria-label="Choose a book"></div>
   </div>
@@ -73,6 +73,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .page{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:10px}
 .page h3{font-size:clamp(26px,3vw,34px)}
 .who{font-weight:700;color:#8a4fb0}
+.sur{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;background:#2b1640;color:#ffe6a6;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.sur .ar,.dua .sur .ar{font-size:17px;line-height:1;color:#ffe6a6;text-align:start;margin:0}
+.ghead{grid-column:1/-1;color:var(--sand);font-size:22px;margin:14px 0 -4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ghead small{color:var(--muted);font-size:15px;font-weight:500}
 .steptxt{font-size:18px;min-height:7.5em;animation:fade .5s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .steps{display:flex;gap:6px}.steps i{width:28px;height:8px;border-radius:9px;background:#e3d3ea}.steps i.on{background:#8a4fb0}
@@ -90,6 +93,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div class="book">
    <div class="stage" id="stage" aria-live="polite"></div>
    <div class="page">
+    <div class="sur" id="sur"></div>
     <div class="who" id="who"></div>
     <h3 id="stitle"></h3>
     <div class="steps" id="steps"></div>
@@ -241,17 +245,63 @@ well:()=>sky('#e89a55','#ffdca0')+css(`.bk{animation:bk 3s ease-in-out infinite}
  <ellipse cx="300" cy="250" rx="80" ry="22" fill="#4a3424"/><path d="M220 250 V320 Q300 345 380 320 V250" fill="#8c6a4a"/><ellipse cx="300" cy="250" rx="66" ry="15" fill="#1d130c"/>
  <path d="M230 250 V150 M370 250 V150 M220 150 H380" stroke="#6b4a2e" stroke-width="10"/><line x1="300" y1="150" x2="300" y2="200" stroke="#d9c39b" stroke-width="3"/><g class="bk"><rect x="288" y="200" width="24" height="22" rx="4" fill="#a8723f"/></g>
  ${lbl(300,40,'A deep well in the desert')}`,
-night:S.yaqub
+night:S.yaqub,
+near:()=>sky('#1b1446','#4b3a8f')+css(`.rise{animation:rs 4s ease-out infinite}@keyframes rs{from{transform:translateY(40px);opacity:0}30%{opacity:1}to{transform:translateY(-120px);opacity:0}}.hl{animation:hl 5s ease-in-out infinite alternate}@keyframes hl{to{opacity:.4}}`)+
+ [...Array(40)].map((_,i)=>`<circle class="tw" style="animation-delay:${(i%6)*.5}s" cx="${(i*89)%600}" cy="${(i*41)%200}" r="1.5" fill="#fff"/>`).join('')+
+ `<circle class="hl" cx="300" cy="300" r="180" fill="#ffd977" opacity=".18"/>
+ ${['الله أكبر','الله أكبر','سبحان الله','الحمد لله'].map((t,i)=>`<text class="rise" style="animation-delay:${i}s" x="${120+i*120}" y="${250+(i%2)*20}" font-family="Amiri" font-size="24" fill="#ffe6a6" text-anchor="middle">${t}</text>`).join('')}
+ <path d="M0 300 Q120 230 240 290 Q360 220 480 285 Q560 250 600 270 V380 H0Z" fill="#2a1f55"/><path d="M0 330 Q300 300 600 330 V380 H0Z" fill="#1a1238"/>
+ ${lbl(300,40,'"I am near. I answer the one who calls Me."')}`,
+tabut:()=>sky('#20123a','#5a3480')+css(`.ry{animation:sp 24s linear infinite;transform-origin:300px 200px}@keyframes sp{to{transform:rotate(360deg)}}.fl{animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}`)+
+ `<g class="ry" opacity=".25">${[...Array(16)].map((_,i)=>`<path d="M300 200 L${290} -200 L${310} -200Z" fill="#ffe6a6" transform="rotate(${i*22.5} 300 200)"/>`).join('')}</g>
+ <circle cx="300" cy="200" r="110" fill="#ffc65a" opacity=".15"/>
+ <g class="fl"><rect x="220" y="175" width="160" height="80" rx="6" fill="#c8922e"/><rect x="214" y="160" width="172" height="22" rx="5" fill="#e6b450"/><rect x="220" y="205" width="160" height="8" fill="#a8761f"/>
+ <path d="M226 160 q-26 -30 -6 -55 q8 28 30 40z M374 160 q26 -30 6 -55 q-8 28 -30 40z" fill="#ffe6a6"/><rect x="190" y="230" width="220" height="6" rx="3" fill="#7a5520"/></g>
+ <path d="M0 320 Q300 300 600 320 V380 H0Z" fill="#1a0d28"/>
+ ${lbl(300,40,'The Tabut returns, full of peace from Allah')}`,
+river:()=>sky('#ffb36b','#ffe2a8')+css(`.fw{animation:fw 2s linear infinite}@keyframes fw{to{transform:translateX(-60px)}}.dp{animation:dp 2.4s ease-in-out infinite}@keyframes dp{50%{transform:translateY(-10px)}}`)+
+ `<path d="M0 250 Q300 230 600 250 V380 H0Z" fill="#c9a060"/>
+ <path d="M0 270 Q300 255 600 270 V330 Q300 345 0 330Z" fill="#3fb5e0"/>
+ <g class="fw">${[...Array(12)].map((_,i)=>`<path d="M${i*60} 290 q15 -8 30 0 t30 0" stroke="#bff3ff" stroke-width="3" fill="none"/>`).join('')}</g>
+ <g class="dp"><path d="M265 200 Q300 240 335 200 Q330 175 300 172 Q270 175 265 200Z" fill="#e8c9a0" stroke="#b08860" stroke-width="3"/><ellipse cx="300" cy="190" rx="26" ry="9" fill="#7fe3ff"/></g>
+ ${lbl(300,140,'Only one handful')}
+ <path d="M0 340 Q300 330 600 345 V380 H0Z" fill="#9b7a40"/>
+ ${lbl(300,40,'The river test of Talut\'s army')}`,
+sling:()=>sky('#6a8fb8','#d9e7f2')+css(`.st{offset-path:path('M90 300 Q260 40 430 170');animation:st 3s ease-in infinite}@keyframes st{0%{offset-distance:0%;opacity:1}70%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}.sh{animation:sh 3s ease-in-out infinite}@keyframes sh{70%,75%{transform:translateX(0)}72%{transform:translateX(6px)}}`)+
+ `<path d="M0 310 Q300 290 600 310 V380 H0Z" fill="#8a9a5b"/>
+ <path d="M90 300 Q260 40 430 170" stroke="#fff" stroke-width="2" stroke-dasharray="4 8" fill="none" opacity=".6"/>
+ <circle class="st" r="9" fill="#6b6b6b" stroke="#fff" stroke-width="2"/>
+ <g class="sh"><path d="M400 120 Q440 70 480 120 L485 160 H395Z" fill="#3a3a44"/><path d="M380 170 H500 L490 300 H390Z" fill="#4a4a55"/><circle cx="440" cy="230" r="34" fill="#5c5c68" stroke="#2d2d35" stroke-width="6"/></g>
+ ${lbl(440,340,'Jalut')}${lbl(300,40,'One stone, by Allah\'s permission')}`,
+sun:()=>sky('#20305e','#ff9f68')+css(`.sr{animation:sr 6s ease-in-out infinite}@keyframes sr{from{transform:translateY(80px)}to{transform:translateY(-40px)}}`)+
+ `<g class="sr"><circle cx="110" cy="250" r="50" fill="#ffd34d"/><circle cx="110" cy="250" r="70" fill="#ffd34d" opacity=".25"/></g>
+ <path d="M0 270 Q300 250 600 270 V380 H0Z" fill="#7a4b8e"/><path d="M0 300 Q300 285 600 300 V380 H0Z" fill="#5a3470"/>
+ ${lbl(90,330,'East')}${lbl(510,330,'West')}
+ <text x="510" y="220" font-family="Baloo 2" font-size="60" font-weight="800" fill="#fff" opacity=".5" text-anchor="middle">?</text>
+ ${lbl(300,40,'Allah brings the sun from the east')}`,
+ruins:()=>sky('#86c5e8','#f0e6c8')+css(`.gr{animation:gr 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes gr{0%,20%{transform:scaleY(.25)}60%,100%{transform:scaleY(1)}}`)+
+ `<path d="M0 300 Q300 285 600 300 V380 H0Z" fill="#c9a96b"/>
+ ${[[150,70],[205,110],[260,90],[315,130],[370,80],[425,100]].map(([x,h],i)=>`<g class="gr" style="animation-delay:${i*.2}s"><rect x="${x}" y="${300-h}" width="48" height="${h}" fill="#e6d3ad" stroke="#b49a6e" stroke-width="2"/><rect x="${x+16}" y="${300-h+16}" width="14" height="14" fill="#7a5a3a"/><path d="M${x-4} ${300-h} L${x+24} ${300-h-22} L${x+52} ${300-h}Z" fill="#b0623a"/></g>`).join('')}
+ <g transform="translate(70 300)"><path d="M-30 0 Q0 18 30 0 L24 -14 H-24Z" fill="#a8723f"/><circle cx="-12" cy="-18" r="8" fill="#7b3f8e"/><circle cx="2" cy="-20" r="8" fill="#8d4ca0"/><circle cx="14" cy="-17" r="7" fill="#7bbf5a"/></g>
+ ${lbl(70,345,'Fresh food')}${lbl(300,40,'After 100 years, a town full of life')}`,
+birds:()=>sky('#8fd3ff','#eaf7ff')+css(`.b{animation:bf 3.2s ease-in-out infinite}@keyframes bf{0%,15%{transform:translate(0,0)}85%,100%{transform:translate(var(--dx),var(--dy))}}.w{animation:wf .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes wf{to{transform:scaleY(-.6)}}`)+
+ `<path d="M0 300 Q300 280 600 300 V380 H0Z" fill="#7cc66a"/>
+ ${[[90,250],[210,210],[390,210],[510,250]].map(([x,y])=>`<path d="M${x-70} 300 Q${x} ${y-10} ${x+70} 300Z" fill="#5aa055"/>`).join('')}
+ <circle cx="300" cy="300" r="30" fill="#ffe27a" opacity=".6"/>
+ ${[[90,230,'#ff7a59'],[210,190,'#ffc65a'],[390,190,'#2ba3c9'],[510,230,'#b07ad0']].map(([x,y,c],i)=>`<g class="b" style="--dx:${300-x+(i-1.5)*24}px;--dy:${270-y}px;animation-delay:${i*.15}s"><ellipse cx="${x}" cy="${y}" rx="14" ry="9" fill="${c}"/><circle cx="${x+12}" cy="${y-6}" r="6" fill="${c}"/><path class="w" d="M${x-4} ${y-4} l-10 -14 l16 6z" fill="#fff"/><path d="M${x+18} ${y-6} l6 2 -6 2z" fill="#f2a516"/></g>`).join('')}
+ ${lbl(300,40,'Four birds come rushing back to life')}`
 });
 
 let ALL={stories:[],duas:[],quiz:[]},book='All',STORIES=[],DUAS=[],Q=[],cur=0,step=0,qi=0,score=0;
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 const scene=k=>(S[k]||S.night)();
+const SN={'Al-Fatihah':'الفاتحة','Al-Baqarah':'البقرة','Al-Imran':'آل عمران','An-Nisa':'النساء','Al-Maidah':'المائدة','Al-Anam':'الأنعام','Al-Araf':'الأعراف','Al-Anfal':'الأنفال','At-Tawbah':'التوبة','Yunus':'يونس','Hud':'هود','Yusuf':'يوسف','Ar-Rad':'الرعد','Ibrahim':'إبراهيم','Al-Hijr':'الحجر','An-Nahl':'النحل','Al-Isra':'الإسراء','Al-Kahf':'الكهف','Maryam':'مريم','Taha':'طه','Al-Anbiya':'الأنبياء','Al-Hajj':'الحج','Al-Muminun':'المؤمنون','An-Naml':'النمل','Al-Qasas':'القصص','Luqman':'لقمان','Saba':'سبأ','Ya-Sin':'يس','As-Saffat':'الصافات','Sad':'ص','Nuh':'نوح'};
+const surah=x=>x.surah?`Surah ${esc(x.surah)}${x.ayah?' · Ayah '+esc(x.ayah):''}${SN[x.surah]?` <span class="ar" lang="ar">${SN[x.surah]}</span>`:''}`:'';
 
 /* ---------- stories ---------- */
 function show(){const s=STORIES[cur];if(!s){$('stage').innerHTML='';$('stitle').textContent='No stories yet';$('steptxt').textContent='';return}
  $('stage').innerHTML=`<svg viewBox="0 0 600 380" role="img" aria-label="${esc(s.title)}">${scene(s.scene)}</svg>`;
- $('who').textContent=s.prophet;$('stitle').textContent=s.title;$('src').textContent=s.source||'';
+ $('sur').innerHTML=surah(s);$('who').textContent=s.prophet;$('stitle').textContent=s.title;$('src').textContent=s.source||'';
  [...$('shelf').children].forEach((b,i)=>b.setAttribute('aria-selected',i==cur));render();}
 function render(){const s=STORIES[cur];if(!s)return;const last=step==s.steps.length-1;
  $('steps').innerHTML=s.steps.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
@@ -285,8 +335,8 @@ function build(){const f=x=>book=='All'||x.book==book;
  STORIES=ALL.stories.filter(f);DUAS=ALL.duas.filter(f);Q=ALL.quiz.filter(f);cur=0;step=0;qi=0;score=0;
  $('pS').textContent=STORIES.length+' stories';$('pD').textContent=DUAS.length+' duas';$('pQ').textContent=Q.length+' quiz questions';
  $('shelf').innerHTML=STORIES.map((s,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==0}" style="--c:${esc(s.color||'#ffc65a')}"><span class="dot"></span>${esc(s.title)}</button>`).join('');
- $('grid').innerHTML=DUAS.map((d,i)=>`<article class="dua" id="d${i}" style="--c:${esc(d.color||'#8a4fb0')};--i:${i%12}">
- <div class="tag">${esc(d.prophet)}</div><h3>${esc(d.title)}</h3>
+ $('grid').innerHTML=DUAS.map((d,i)=>(book=='All'&&(i==0||DUAS[i-1].book!=d.book)?`<h3 class="ghead">${esc(d.book)}<small>${DUAS.filter(x=>x.book==d.book).length} duas</small></h3>`:'')+`<article class="dua" id="d${i}" style="--c:${esc(d.color||'#8a4fb0')};--i:${i%12}">
+ ${d.surah?`<div class="sur">${surah(d)}</div>`:''}<div class="tag">${esc(d.prophet)}</div><h3>${esc(d.title)}</h3>
  <p class="ar" lang="ar">${esc(d.arabic)}</p><p class="tr">${esc(d.transliteration)}</p>
  <div class="mean" hidden><b>Meaning:</b> ${esc(d.meaning)}</div>
  ${d.when?`<div class="when"><b>When:</b> ${esc(d.when)}</div>`:''}<div class="src">${esc(d.source)}</div>
