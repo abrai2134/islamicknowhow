@@ -128,5 +128,85 @@
       "Good morning"
     ],
     "answer": 0
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What does the name \"Al-Imran\" mean?",
+    "options": [
+      "The family of Imran",
+      "The cow",
+      "The opening"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "Which Surah tells the stories of Maryam, Zakariyya and Isa that you just read?",
+    "options": [
+      "Surah Al-Baqarah",
+      "Surah Al-Imran",
+      "Surah Al-Fatihah"
+    ],
+    "answer": 1
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What did Zakariyya find with Maryam in the Mihrab?",
+    "options": [
+      "Fruits out of season",
+      "Toys",
+      "Gold coins"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What was the name of the son Allah gave Zakariyya?",
+    "options": [
+      "Isa",
+      "Yahya",
+      "Ismail"
+    ],
+    "answer": 1
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What did Isa make from clay, by Allah's permission?",
+    "options": [
+      "A house",
+      "A cup",
+      "A bird"
+    ],
+    "answer": 2
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What did the archers at Uhud do wrong?",
+    "options": [
+      "They left their places on the hill",
+      "They fell asleep",
+      "They lost their arrows"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What did the believers say when told to fear the big army?",
+    "options": [
+      "Hasbunallahu wa ni'mal wakil",
+      "Let us run away",
+      "We give up"
+    ],
+    "answer": 0
+  },
+  {
+    "book": "Surah Al-Imran (Ayah 1–200)",
+    "question": "What did the Prophet ﷺ look at before reciting the last ayat of Al-Imran at night?",
+    "options": [
+      "A book",
+      "The sky",
+      "The sea"
+    ],
+    "answer": 1
   }
 ]

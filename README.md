@@ -18,7 +18,7 @@ When you save a change on GitHub, Render updates the website by itself in a minu
 3. Change the text. Click **Commit changes**.
 
 Every item also has `"surah"` (e.g. `"Al-Baqarah"`) and `"ayah"` (e.g. `"246–248"`). These show as a
-badge "Surah Al-Baqarah · Ayah 246–248" so kids know which part of the Qur'an each lesson comes from.
+badge "Surah Al-Baqarah (2) · Ayah 246–248" (the surah number is added automatically) so kids know which part of the Qur'an each lesson comes from.
 
 Use the **same `book` name** for everything from one PDF volume. When there are two or more
 book names, the site shows book buttons so kids can choose.
@@ -50,6 +50,10 @@ book names, the site shows book buttons so kids can choose.
 `whale` (under the sea), `well` (desert well), `near` (night hills with dhikr rising),
 `tabut` (glowing box), `river` (river & one handful), `sling` (stone & giant armour),
 `sun` (sunrise east/west), `ruins` (town rebuilt), `birds` (four birds on hills),
+`nest` (bird feeding chick), `mihrab` (fruits in prayer niche), `lantern` (quiet night dua),
+`kun` ("Be!" glowing), `claybird` (clay bird flying), `raise` (light rising to clouds),
+`angels` (light coming down at Badr), `hill` (Mount Uhud & archers' hill),
+`hasbun` (Hasbunallah at night), `stars` (night sky),
 `night` (starry night, the default).
 
 ### Dua template
