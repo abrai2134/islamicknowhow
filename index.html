@@ -67,6 +67,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .shelf{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
 .shelf button{flex:none;background:rgba(255,255,255,.1);color:var(--sand);scroll-snap-align:start;display:flex;gap:8px;align-items:center}
 .shelf button[aria-selected=true]{background:var(--gold);color:var(--ink)}
+.shead{flex:none;scroll-snap-align:start;align-self:center;color:var(--gold);font-weight:800;font-size:15px;padding:0 4px 0 10px;white-space:nowrap}.shead:first-child{padding-left:0}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .book{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .stage{position:relative;aspect-ratio:600/380;background:#1b1030}.stage svg{position:absolute;inset:0;width:100%;height:100%}
@@ -347,7 +348,47 @@ stars:()=>sky('#06102e','#1d3a7a')+css(`.sh{animation:sh 5s linear infinite}@key
  `<line class="sh" x1="520" y1="40" x2="560" y2="20" stroke="#fff" stroke-width="2"/>
  <circle cx="460" cy="90" r="34" fill="#fff3cf"/><circle cx="476" cy="80" r="30" fill="#0e1d48"/>
  <path d="M0 300 Q300 280 600 300 V380 H0Z" fill="#0b1430"/><path d="M220 300 V250 H300 V230 H330 V300Z" fill="#141f44"/><rect x="250" y="265" width="14" height="16" fill="#ffd977"/>
- ${lbl(300,355,'Signs in the heavens and the earth')}`
+ ${lbl(300,355,'Signs in the heavens and the earth')}`,
+roots:()=>sky('#bfe8ff','#f4fbe8')+css(`.lf{animation:lf 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes lf{to{transform:scale(1.15)}}`)+
+ `<path d="M0 320 Q300 300 600 320 V380 H0Z" fill="#8cc66a"/>
+ <path d="M290 330 Q285 240 300 170 Q315 240 310 330Z" fill="#7a4b2a"/>
+ ${[[-1,1],[1,1],[-1,2],[1,2]].map(([s,k])=>`<path d="M300 ${250-k*30} Q${300+s*60} ${230-k*40} ${300+s*(80+k*40)} ${180-k*30}" stroke="#7a4b2a" stroke-width="${9-k*2}" fill="none"/>`).join('')}
+ ${[...Array(34)].map((_,i)=>{const a=i*2.4,r=40+(i*13)%120;const c=['#ff7a59','#ffc65a','#2ba3c9','#b07ad0','#5bb36a','#f28ab2','#8a5a33','#e0b07a'][i%8];return `<circle class="lf" style="animation-delay:${(i%7)*.3}s" cx="${300+Math.cos(a)*r*1.4}" cy="${150+Math.sin(a)*r*.55}" r="11" fill="${c}"/>`}).join('')}
+ ${lbl(300,370,'Many colours, one family — from Adam and Hawwa')}`,
+sheep:()=>sky('#bfe8ff','#f4fbe8')+css(`.sw{animation:sw 3s ease-in-out infinite}@keyframes sw{0%,30%{transform:translateX(0)}50%,80%{transform:translateX(var(--d))}100%{transform:translateX(0)}}.no{animation:no 3s ease-in-out infinite}@keyframes no{0%,45%{opacity:0}55%,80%{opacity:1}100%{opacity:0}}`)+
+ `<path d="M0 290 Q300 270 600 290 V380 H0Z" fill="#8cc66a"/>
+ <g class="sw" style="--d:200px"><ellipse cx="170" cy="250" rx="62" ry="40" fill="#fff"/>${[-40,-15,15,40].map(x=>`<circle cx="${170+x}" cy="222" r="18" fill="#fff"/>`).join('')}<ellipse cx="110" cy="240" rx="18" ry="14" fill="#3a3a3a"/>${lbl(170,340,'Orphan\'s fat sheep')}${[140,160,185,205].map(x=>`<rect x="${x}" y="280" width="7" height="26" fill="#3a3a3a"/>`).join('')}</g>
+ <g class="sw" style="--d:-200px"><ellipse cx="430" cy="258" rx="34" ry="22" fill="#e8e2d6"/><ellipse cx="398" cy="250" rx="12" ry="10" fill="#3a3a3a"/>${lbl(430,340,'Thin sheep')}${[415,430,445,455].map(x=>`<rect x="${x}" y="275" width="5" height="30" fill="#3a3a3a"/>`).join('')}</g>
+ <text class="no" x="300" y="200" font-family="Baloo 2" font-size="90" font-weight="800" fill="#e04a3a" text-anchor="middle">✕</text>
+ ${lbl(300,40,'No cheating with an orphan\'s things')}`,
+garden:()=>sky('#a8e0ff','#fff6dc')+css(`.rv{animation:fw 3s linear infinite}@keyframes fw{to{transform:translateX(-60px)}}.fl{animation:lf 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes lf{to{transform:scale(1.2)}}`)+
+ `<path d="M0 260 Q300 230 600 260 V380 H0Z" fill="#7cc66a"/>
+ <path d="M0 300 Q300 285 600 300 V330 Q300 345 0 330Z" fill="#6fd2f0"/><g class="rv">${[...Array(12)].map((_,i)=>`<path d="M${i*60} 315 q15 -6 30 0 t30 0" stroke="#e6faff" stroke-width="3" fill="none"/>`).join('')}</g>
+ ${[80,190,420,520].map((x,i)=>`<g><rect x="${x-6}" y="${180+i%2*10}" width="12" height="${80-i%2*10}" fill="#8a5a33"/><circle cx="${x}" cy="${170+i%2*10}" r="38" fill="#3e9455"/>${[-14,10,0].map((d,j)=>`<circle cx="${x+d}" cy="${160+i%2*10+j*12}" r="6" fill="${['#ff7a59','#ffc65a','#f28ab2'][j]}"/>`).join('')}</g>`).join('')}
+ ${[...Array(10)].map((_,i)=>`<circle class="fl" style="animation-delay:${i*.2}s" cx="${40+i*58}" cy="${275+(i%3)*6}" r="6" fill="${['#ff7aa8','#ffe27a','#ffffff'][i%3]}"/>`).join('')}
+ ${lbl(300,40,'"How excellent these companions are!"')}`,
+salam:()=>sky('#2b1640','#5a3480')+css(`.n{animation:pp 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pp{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.1);opacity:1}}`)+
+ [...Array(30)].map((_,i)=>`<circle class="tw" style="animation-delay:${(i%5)*.6}s" cx="${(i*97)%600}" cy="${(i*53)%300}" r="1.5" fill="#fff"/>`).join('')+
+ `${[[130,'10',70],[300,'20',90],[470,'30',112]].map(([x,t,r],i)=>`<g class="n" style="animation-delay:${i*.5}s"><circle cx="${x}" cy="200" r="${r/1.6}" fill="#ffc65a" opacity=".25"/><text x="${x}" y="${215}" font-family="Baloo 2" font-weight="800" font-size="${r/1.6}" fill="#ffe6a6" text-anchor="middle">${t}</text></g>`).join('')}
+ <text x="300" y="320" font-family="Amiri" font-size="30" fill="#fff" text-anchor="middle">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</text>
+ ${lbl(300,40,'More words of salam, more reward')}`,
+hijrah:()=>sky('#ff9f68','#ffe0a6')+css(`.dt{animation:dt 4s linear infinite}@keyframes dt{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}`)+
+ `<path d="M0 300 Q300 275 600 300 V380 H0Z" fill="#d79a52"/>
+ ${[40,80,120].map((x,i)=>`<rect x="${x}" y="${230-i*10}" width="34" height="${70+i*10}" fill="#8a5a3a"/>`).join('')}
+ <path class="dt" d="M150 300 Q300 250 470 280" stroke="#fff" stroke-width="4" stroke-dasharray="8 10" fill="none"/>
+ ${[480,520,555].map((x,i)=>`<g><path d="M${x} 300 Q${x+4} 250 ${x} 210" stroke="#7a4b2a" stroke-width="7" fill="none"/>${[-1,1].map(s=>`<path d="M${x} 212 q${s*26} -6 ${s*40} 14" stroke="#3e9455" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}</g>`).join('')}
+ ${lbl(85,200,'Makkah')}${lbl(520,190,'Madinah')}${lbl(300,40,'"Our Lord, rescue us"')}`,
+khalil:()=>sky('#ffcf8a','#fff3d6')+css(`.ft{animation:ft 4s linear infinite}@keyframes ft{0%{opacity:0}20%{opacity:1}100%{opacity:0}}.ry{animation:sp 30s linear infinite;transform-origin:470px 110px}@keyframes sp{to{transform:rotate(360deg)}}`)+
+ `<g class="ry" opacity=".35">${[...Array(12)].map((_,i)=>`<path d="M470 110 L460 -200 L480 -200Z" fill="#fff" transform="rotate(${i*30} 470 110)"/>`).join('')}</g>
+ <circle cx="470" cy="110" r="44" fill="#ffd34d"/>
+ <path d="M0 290 Q300 260 600 290 V380 H0Z" fill="#e3b06a"/>
+ <path d="M60 360 Q250 300 460 170" stroke="#d29a52" stroke-width="40" fill="none" stroke-linecap="round" opacity=".6"/>
+ ${[...Array(8)].map((_,i)=>{const t=i/8,x=60+t*360,y=355-t*170;return `<ellipse class="ft" style="animation-delay:${i*.4}s" cx="${x+(i%2?8:-8)}" cy="${y}" rx="7" ry="4" fill="#8a5a33"/>`}).join('')}
+ ${lbl(300,40,'Khalilullah — the friend of Allah')}`,
+prophets25:()=>sky('#140c30','#3a2470')+css(`.p{animation:pl 6s ease-in-out infinite}@keyframes pl{0%{opacity:.15}10%,80%{opacity:1}100%{opacity:.15}}`)+
+ `${[...Array(25)].map((_,i)=>{const r=Math.floor(i/9),c=i%9,n=r==2?7:9,x=(600-(n-1)*58)/2+c*58,y=110+r*80,last=i==24;return `<g class="p" style="animation-delay:${i*.18}s"><circle cx="${x}" cy="${y}" r="${last?24:18}" fill="${last?'#ffc65a':'#ffe6a6'}" opacity="${last?1:.9}"/><text x="${x}" y="${y+6}" font-family="Baloo 2" font-weight="800" font-size="16" fill="#2b1640" text-anchor="middle">${i+1}</text></g>`}).join('')}
+ <path d="M0 340 Q300 320 600 340 V380 H0Z" fill="#100828"/>
+ ${lbl(300,45,'25 Prophets named in the Qur\'an')}${lbl(300,330,'…and their leader, Muhammad ﷺ')}`
 });
 
 let ALL={stories:[],duas:[],quiz:[]},book='All',STORIES=[],DUAS=[],Q=[],cur=0,step=0,qi=0,score=0;
@@ -361,14 +402,14 @@ const surah=x=>x.surah?`Surah ${esc(x.surah)}${NUM[x.surah]?' ('+NUM[x.surah]+')
 function show(){const s=STORIES[cur];if(!s){$('stage').innerHTML='';$('stitle').textContent='No stories yet';$('steptxt').textContent='';return}
  $('stage').innerHTML=`<svg viewBox="0 0 600 380" role="img" aria-label="${esc(s.title)}">${scene(s.scene)}</svg>`;
  $('sur').innerHTML=surah(s);$('who').textContent=s.prophet;$('stitle').textContent=s.title;$('src').textContent=s.source||'';
- [...$('shelf').children].forEach((b,i)=>b.setAttribute('aria-selected',i==cur));render();}
+ $('shelf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i==cur));render();}
 function render(){const s=STORIES[cur];if(!s)return;const last=step==s.steps.length-1;
  $('steps').innerHTML=s.steps.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
  const p=$('steptxt');p.style.animation='none';p.offsetHeight;p.style.animation='';p.textContent=s.steps[step];
  const L=$('lesson');L.hidden=!last;L.innerHTML=last?(s.lesson?`<b>Lesson for me:</b> ${esc(s.lesson)}<br>`:'')+(s.ask?`<b>Ask your child:</b> ${esc(s.ask)}`:''):'';
  $('prev').disabled=step==0&&cur==0;$('next').textContent=last?(cur<STORIES.length-1?'Next story →':'Go to duas ↓'):'Next →';}
 $('shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;step=0;show();try{speechSynthesis.cancel()}catch(x){}});
-$('next').onclick=()=>{const s=STORIES[cur];if(!s)return;if(step<s.steps.length-1)step++;else if(cur<STORIES.length-1){cur++;step=0;show();$('shelf').children[cur].scrollIntoView({block:'nearest',inline:'center'});return}else{$('duas').scrollIntoView({behavior:'smooth'});return}render()};
+$('next').onclick=()=>{const s=STORIES[cur];if(!s)return;if(step<s.steps.length-1)step++;else if(cur<STORIES.length-1){cur++;step=0;show();$('shelf').querySelector(`[data-i="${cur}"]`).scrollIntoView({block:'nearest',inline:'center'});return}else{$('duas').scrollIntoView({behavior:'smooth'});return}render()};
 $('prev').onclick=()=>{if(step>0)step--;else if(cur>0){cur--;step=STORIES[cur].steps.length-1;show();return}render()};
 $('say').onclick=()=>speak($('steptxt').textContent);
 document.addEventListener('keydown',e=>{if(e.target.closest('.dua,.qbox,.books'))return;if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
@@ -393,7 +434,7 @@ $('qbox').addEventListener('click',e=>{const b=e.target.closest('.opts button');
 function build(){const f=x=>book=='All'||x.book==book;
  STORIES=ALL.stories.filter(f);DUAS=ALL.duas.filter(f);Q=ALL.quiz.filter(f);cur=0;step=0;qi=0;score=0;
  $('pS').textContent=STORIES.length+' stories';$('pD').textContent=DUAS.length+' duas';$('pQ').textContent=Q.length+' quiz questions';
- $('shelf').innerHTML=STORIES.map((s,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==0}" style="--c:${esc(s.color||'#ffc65a')}"><span class="dot"></span>${esc(s.title)}</button>`).join('');
+ $('shelf').innerHTML=STORIES.map((s,i)=>(i==0||STORIES[i-1].surah!=s.surah?`<span class="shead">${s.surah?`Surah ${NUM[s.surah]||''} · ${esc(s.surah)}`:''}</span>`:'')+`<button role="tab" data-i="${i}" aria-selected="${i==0}" style="--c:${esc(s.color||'#ffc65a')}"><span class="dot"></span>${esc(s.title)}</button>`).join('');
  $('grid').innerHTML=DUAS.map((d,i)=>(book=='All'&&(i==0||DUAS[i-1].book!=d.book)?`<h3 class="ghead">${esc(d.book)}<small>${DUAS.filter(x=>x.book==d.book).length} duas</small></h3>`:'')+`<article class="dua" id="d${i}" style="--c:${esc(d.color||'#8a4fb0')};--i:${i%12}">
  ${d.surah?`<div class="sur">${surah(d)}</div>`:''}<div class="tag">${esc(d.prophet)}</div><h3>${esc(d.title)}</h3>
  <p class="ar" lang="ar">${esc(d.arabic)}</p><p class="tr">${esc(d.transliteration)}</p>

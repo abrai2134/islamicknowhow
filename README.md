@@ -20,7 +20,8 @@ When you save a change on GitHub, Render updates the website by itself in a minu
 Every item also has `"surah"` (e.g. `"Al-Baqarah"`) and `"ayah"` (e.g. `"246–248"`). These show as a
 badge "Surah Al-Baqarah (2) · Ayah 246–248" (the surah number is added automatically) so kids know which part of the Qur'an each lesson comes from.
 
-Use the **same `book` name** for everything from one PDF volume. When there are two or more
+Use the **same `book` name** for everything from one PDF volume, and start it with the surah number,
+e.g. `"Surah 5 · Al-Maidah (Ayah 1–120)"`, so the books stay in Qur'an order. When there are two or more
 book names, the site shows book buttons so kids can choose.
 
 ### Story template
@@ -54,6 +55,9 @@ book names, the site shows book buttons so kids can choose.
 `kun` ("Be!" glowing), `claybird` (clay bird flying), `raise` (light rising to clouds),
 `angels` (light coming down at Badr), `hill` (Mount Uhud & archers' hill),
 `hasbun` (Hasbunallah at night), `stars` (night sky),
+`roots` (colourful family tree), `sheep` (fat & thin sheep), `garden` (Paradise garden),
+`salam` (10-20-30), `hijrah` (Makkah to Madinah), `khalil` (footsteps to the sun),
+`prophets25` (25 numbered lights),
 `night` (starry night, the default).
 
 ### Dua template
