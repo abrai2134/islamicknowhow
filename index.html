@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prophets' Stories and Duas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, gentle storyteller for children; calm and respectful.
+   IDEA: a lantern-lit storybook read under a desert night sky.
+   PICTURE: animated scenes of places and signs only — no faces or figures of Prophets.
+   COLOUR and TYPE: night plum ground, sand cards, turquoise water accent, gold lantern light; Baloo 2 + Amiri for Arabic.
+   LAYOUT: hero sky, story shelf + big animated stage, dua cards grid, little quiz. */
+:root{color-scheme:light dark;--bg:light-dark(#2b1640,#1a0d28);--sky2:light-dark(#4a2463,#2e1647);--sand:light-dark(#fbefd6,#f3e2bf);--ink:#2b1640;--txt:#fbefd6;--muted:light-dark(#d9c6e8,#bba7cc);--sea:#3fd0c9;--gold:#ffc65a;--card:light-dark(#fff8ea,#f6ead0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.ar{font-family:Amiri,serif;direction:rtl}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:8px 18px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--bg),var(--sky2));position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--sand)}
+.hero p{color:var(--muted);max-width:52ch}
+.bism{text-align:left;font-size:clamp(26px,3.4vw,36px);color:var(--gold);margin-bottom:8px}
+.heroart{aspect-ratio:600/380;width:100%}
+.books{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.books button{background:rgba(255,255,255,.12);color:var(--sand);font-size:15px}.books button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.pill{display:inline-block;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 14px;font-size:14px;margin:4px 6px 0 0;color:var(--sand)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="bism ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+   <h1>Stories &amp; Duas of the Prophets</h1>
+   <p>Little lessons for little hearts, taken from <b>Tafsir Ibn Kathir</b>. Tap a story, press <b>Next</b>, and learn the duas the Prophets made to Allah.</p>
+   <span class="pill" id="pS">Stories</span><span class="pill" id="pD">Duas</span><span class="pill" id="pQ">Quick quiz</span>
+   <div class="books" id="books" aria-label="Choose a book"></div>
+  </div>
+  <svg class="heroart" viewBox="0 0 600 380" role="img" aria-label="Night sky over the Ka'bah with a crescent moon and a lantern">
+   <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffc65a" stop-opacity=".9"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b874"/><stop offset="1" stop-color="#b9783f"/></linearGradient></defs>
+   <g id="stars"></g>
+   <circle cx="470" cy="80" r="44" fill="#fff3cf"/><circle cx="490" cy="68" r="40" fill="var(--sky2)"/>
+   <path d="M0 300 Q150 250 300 290 T600 270 V380 H0Z" fill="url(#dune)"/>
+   <path d="M0 330 Q200 300 380 330 T600 320 V380 H0Z" fill="#a8672f"/>
+   <g transform="translate(250 205)"><rect width="100" height="95" fill="#15101c"/><rect width="100" height="14" y="22" fill="#d7a437"/><rect x="62" y="48" width="18" height="47" fill="#3a2d1a"/><path d="M100 0 L120 -8 V88 L100 95Z" fill="#0b0810"/></g>
+   <g class="lantern"><circle cx="110" cy="200" r="70" fill="url(#glow)"/><line x1="110" y1="120" x2="110" y2="160" stroke="#d7a437" stroke-width="3"/><path d="M95 160h30l8 20-8 40H95l-8-40z" fill="#d7a437"/><path d="M99 168h22l5 14-5 30H99l-5-30z" fill="#ffe7a8"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.stories{background:var(--sky2)}
+.stories h2,.duas h2,.quiz h2{font-size:clamp(30px,4vw,44px);color:var(--sand);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.shelf{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.shelf button{flex:none;background:rgba(255,255,255,.1);color:var(--sand);scroll-snap-align:start;display:flex;gap:8px;align-items:center}
+.shelf button[aria-selected=true]{background:var(--gold);color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.book{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stage{position:relative;aspect-ratio:600/380;background:#1b1030}.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.page{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:10px}
+.page h3{font-size:clamp(26px,3vw,34px)}
+.who{font-weight:700;color:#8a4fb0}
+.steptxt{font-size:18px;min-height:7.5em;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.steps{display:flex;gap:6px}.steps i{width:28px;height:8px;border-radius:9px;background:#e3d3ea}.steps i.on{background:#8a4fb0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.b1{background:#8a4fb0;color:#fff}.b2{background:#ecdff2;color:var(--ink)}
+.lesson{background:#fff0c9;border-radius:14px;padding:10px 14px;font-size:16px}
+.src{font-size:14px;color:#6d5a7a}
+@media(max-width:820px){.book{grid-template-columns:1fr}}
+</style>
+<section class="band stories" id="stories">
+ <div class="wrap">
+  <h2>Stories of the Prophets</h2>
+  <p class="sub">The pictures show places, water, clouds and signs from each story. We never draw the Prophets themselves, out of respect.</p>
+  <div class="shelf" id="shelf" role="tablist" aria-label="Choose a story"></div>
+  <div class="book">
+   <div class="stage" id="stage" aria-live="polite"></div>
+   <div class="page">
+    <div class="who" id="who"></div>
+    <h3 id="stitle"></h3>
+    <div class="steps" id="steps"></div>
+    <p class="steptxt" id="steptxt"></p>
+    <div class="lesson" id="lesson" hidden></div>
+    <div class="src" id="src"></div>
+    <div class="ctl">
+     <button class="b2" id="prev">← Back</button>
+     <button class="b1" id="next">Next →</button>
+     <button class="b2" id="say">🔊 Read aloud</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.duas{background:var(--bg)}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--sand)}
+.bar{flex:1;max-width:320px;height:14px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.dua{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:10px solid var(--c);animation:pop .6s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.dua .tag{font-size:14px;font-weight:700;color:var(--c)}
+.dua h3{font-size:22px}
+.dua .ar{font-size:26px;line-height:1.9;color:#2b1640;text-align:right}
+.tr{font-style:italic;color:#5c4a68;font-size:16px}
+.mean{background:#f3eaf7;border-radius:14px;padding:10px 14px;font-size:16px}
+.when{font-size:15px}.when b{color:#8a4fb0}
+.dua .ctl button{padding:6px 14px;font-size:15px}
+.dua.done{box-shadow:0 0 0 4px var(--gold)}
+.star{background:#fff0c9;color:var(--ink)}.done .star{background:var(--gold)}
+</style>
+<section class="band duas" id="duas">
+ <div class="wrap">
+  <h2>Duas of the Prophets</h2>
+  <p class="sub">Say the Arabic slowly, then read what it means. Tap ⭐ when your child has learned one.</p>
+  <div class="prog"><span id="pcount">Loading…</span><div class="bar"><b id="pbar"></b></div></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.quiz{background:var(--sky2)}
+.qbox{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);max-width:760px}
+.qbox h3{font-size:24px;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{background:#f1e6f6;color:var(--ink);text-align:left;border-radius:16px}
+.opts button.ok{background:#bff0dc}.opts button.no{background:#ffd2cf}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;background:var(--bg)}
+</style>
+<section class="band quiz" id="quiz">
+ <div class="wrap">
+  <h2>Quick quiz</h2>
+  <p class="sub">Easy questions about the stories.</p>
+  <div class="qbox" id="qbox"></div>
+ </div>
+</section>
+<footer><div class="wrap">Source: Tafsir Ibn Kathir (abridged English); page numbers refer to the PDF volume named on each item. Stories are retold in simple words for children and Arabic duas follow the Qur'an and the hadith books named on each card. Please check with your local imam or teacher if you have any doubt. May Allah bless your family's learning.</div></footer>
+
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+/* ---------- stars in hero ---------- */
+let st='';for(let i=0;i<46;i++){const x=(i*137)%600,y=(i*71)%230,r=(i%3)+1;st+=`<circle class="tw" style="animation-delay:${(i%7)*.4}s" cx="${x}" cy="${y}" r="${r*.8}" fill="#fff6d8"/>`}
+document.getElementById('stars').innerHTML=st;
+
+/* ---------- scenes (no human figures) ---------- */
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="380" fill="url(#sk)"/>`;
+const css=s=>`<style>${s}</style>`;
+const lbl=(x,y,t)=>`<text x="${x}" y="${y}" font-family="Baloo 2" font-weight="700" font-size="18" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="rgba(0,0,0,.45)" stroke-width="4">${t}</text>`;
+const S={
+adam:()=>sky('#7fd6c2','#e9f7d9')+css(`.f{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px)}}.rays{animation:sp 30s linear infinite;transform-origin:300px -40px}@keyframes sp{to{transform:rotate(360deg)}}`)+
+ `<g class="rays" opacity=".35">${[...Array(12)].map((_,i)=>`<path d="M300 -40 L${270+i} 400 L${330+i} 400Z" fill="#fff" transform="rotate(${i*30} 300 -40)"/>`).join('')}</g>
+ <path d="M0 300 Q300 250 600 300 V380 H0Z" fill="#5bb36a"/><path d="M0 330 Q300 300 600 330 V380 H0Z" fill="#3e9455"/>
+ ${[[90,0],[480,1],[200,2],[390,3]].map(([x,i])=>`<g><rect x="${x-8}" y="${210-i*6}" width="16" height="${90+i*6}" fill="#7a4b2a"/><circle cx="${x}" cy="${200-i*6}" r="${48-i*4}" fill="#2f8a4a"/><circle cx="${x-18}" cy="${190-i*6}" r="8" fill="#ff7a59"/><circle cx="${x+16}" cy="${210-i*6}" r="8" fill="#ffc65a"/></g>`).join('')}
+ ${['ا','ب','ت','ث','ج','ح'].map((c,i)=>`<text class="f" style="animation-delay:${i*.5}s" x="${150+i*60}" y="${100+(i%2)*40}" font-family="Amiri" font-size="40" fill="#2b1640" text-anchor="middle">${c}</text>`).join('')}
+ ${lbl(300,370,'Allah taught Adam the names of all things')}`,
+sea:()=>sky('#1f3e7a','#6aa7d8')+css(`.wl{animation:wl 3s ease-in-out infinite alternate}.wr{animation:wr 3s ease-in-out infinite alternate}@keyframes wl{from{transform:translateX(60px)}to{transform:translateX(0)}}@keyframes wr{from{transform:translateX(-60px)}to{transform:translateX(0)}}.wv{animation:wv 2s linear infinite}@keyframes wv{to{transform:translateX(-60px)}}`)+
+ `<path d="M240 380 L280 150 L320 150 L360 380Z" fill="#e7c48a"/>
+ <g class="wl"><path d="M-20 120 H250 Q230 250 240 380 H-20Z" fill="#1d7fa8"/><path d="M-20 140 H235 Q218 260 225 380 H-20Z" fill="#2ba3c9"/>
+ <g class="wv">${[...Array(6)].map((_,i)=>`<path d="M${-20+i*60} 130 q15 -14 30 0 t30 0" stroke="#bff3ff" stroke-width="4" fill="none"/>`).join('')}</g></g>
+ <g class="wr"><path d="M620 120 H350 Q370 250 360 380 H620Z" fill="#1d7fa8"/><path d="M620 140 H365 Q382 260 375 380 H620Z" fill="#2ba3c9"/></g>
+ ${[0,1,2,3,4].map(i=>`<circle cx="${300+(i%2?6:-6)}" cy="${350-i*45}" r="4" fill="#fff" opacity=".8"/>`).join('')}
+ ${lbl(300,40,'The sea split into a dry path')}`,
+clouds:()=>sky('#ffb36b','#ffe2a8')+css(`.cl{animation:cl 14s linear infinite}@keyframes cl{from{transform:translateX(-220px)}to{transform:translateX(640px)}}.mn{animation:mn 3s linear infinite}@keyframes mn{from{transform:translateY(-20px);opacity:0}20%{opacity:1}to{transform:translateY(200px);opacity:0}}.bd{animation:bd 7s linear infinite}@keyframes bd{from{transform:translate(-60px,0)}to{transform:translate(660px,-40px)}}`)+
+ `<path d="M0 290 Q150 250 300 285 T600 270 V380 H0Z" fill="#e3a65e"/><path d="M0 320 Q250 300 600 320 V380 H0Z" fill="#c9843f"/>
+ ${[[0,60],[5,30],[9,90]].map(([d,y])=>`<g class="cl" style="animation-delay:-${d}s"><ellipse cx="60" cy="${y}" rx="70" ry="26" fill="#fff"/><ellipse cx="20" cy="${y+8}" rx="40" ry="20" fill="#fff"/><ellipse cx="105" cy="${y+8}" rx="45" ry="20" fill="#fff"/></g>`).join('')}
+ ${[...Array(18)].map((_,i)=>`<circle class="mn" style="animation-delay:${(i*.37)%3}s" cx="${40+i*31}" cy="110" r="4" fill="#fffdf2"/>`).join('')}
+ ${[0,2.4,4.8].map(d=>`<path class="bd" style="animation-delay:-${d}s" d="M0 ${200+d*6} q8 -8 16 0 q8 -8 16 0" stroke="#5a3a22" stroke-width="3" fill="none"/>`).join('')}
+ ${lbl(300,365,'Shade of clouds, manna and quail')}`,
+springs:()=>sky('#c58a4c','#f2d29a')+css(`.jet{stroke-dasharray:240;stroke-dashoffset:240;animation:jt 2.4s ease-out infinite}@keyframes jt{60%,100%{stroke-dashoffset:0}}`)+
+ `<path d="M0 300 Q300 270 600 300 V380 H0Z" fill="#a8672f"/>
+ <ellipse cx="300" cy="330" rx="230" ry="30" fill="#4fc3e8" opacity=".55"/>
+ ${[...Array(12)].map((_,i)=>{const a=-160+i*(140/11),r=Math.PI*a/180,x=300+Math.cos(r)*210,y=320+Math.sin(r)*120;return `<path class="jet" style="animation-delay:${i*.15}s" d="M300 230 Q${(300+x)/2} ${Math.min(y,230)-80} ${x} ${y+60}" stroke="#7fe3ff" stroke-width="7" fill="none" stroke-linecap="round"/>`}).join('')}
+ <path d="M230 300 Q220 220 270 200 Q320 180 360 210 Q390 240 370 300Z" fill="#7d6a5a"/><path d="M250 290 Q245 230 285 215" stroke="#9c8877" stroke-width="8" fill="none"/>
+ ${lbl(300,40,'12 springs gushed from one rock')}`,
+cow:()=>sky('#8fd3ff','#e6f6ff')+css(`.tail{animation:tl 1.2s ease-in-out infinite alternate;transform-origin:405px 205px}@keyframes tl{to{transform:rotate(18deg)}}.sun{animation:sn 6s ease-in-out infinite}@keyframes sn{50%{transform:scale(1.08)}}`)+
+ `<circle class="sun" cx="510" cy="70" r="40" fill="#ffd34d" style="transform-origin:510px 70px"/>
+ <path d="M0 280 Q300 240 600 280 V380 H0Z" fill="#7cc66a"/>
+ <g><path class="tail" d="M405 205 q30 20 22 60" stroke="#c99a1a" stroke-width="6" fill="none"/>
+ <rect x="230" y="180" width="180" height="90" rx="40" fill="#f2c12e"/><rect x="250" y="255" width="18" height="50" fill="#d9a81e"/><rect x="290" y="255" width="18" height="50" fill="#d9a81e"/><rect x="350" y="255" width="18" height="50" fill="#d9a81e"/><rect x="385" y="255" width="18" height="50" fill="#d9a81e"/>
+ <ellipse cx="215" cy="190" rx="38" ry="32" fill="#f2c12e"/><ellipse cx="195" cy="205" rx="20" ry="14" fill="#f7d980"/><circle cx="222" cy="180" r="5" fill="#2b1640"/><path d="M200 162 l-14 -16 M232 160 l10 -18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+ ${lbl(300,40,'A bright yellow cow, pleasing to see')}`,
+zamzam:()=>sky('#ff9f68','#ffe0a6')+css(`.run{offset-path:path('M150 230 C250 300 350 300 450 230 C350 300 250 300 150 230');animation:rn 4s ease-in-out infinite}@keyframes rn{from{offset-distance:0%}to{offset-distance:100%}}.bub{animation:bb 1.6s ease-out infinite}@keyframes bb{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-60px) scale(1.2);opacity:0}}.bd{animation:cr 8s linear infinite;transform-origin:300px 300px}@keyframes cr{to{transform:rotate(360deg)}}`)+
+ `<path d="M0 300 Q300 270 600 300 V380 H0Z" fill="#d79a52"/>
+ <path d="M60 300 L150 200 L240 300Z" fill="#9b6a3d"/><path d="M360 300 L450 200 L540 300Z" fill="#9b6a3d"/>
+ ${lbl(150,190,'Safa')}${lbl(450,190,'Marwah')}
+ <path d="M150 230 C250 300 350 300 450 230" stroke="#fff" stroke-width="3" stroke-dasharray="6 8" fill="none" opacity=".7"/>
+ <circle class="run" r="9" fill="#fff6d8" stroke="#ffc65a" stroke-width="4"/>
+ <ellipse cx="300" cy="335" rx="40" ry="10" fill="#3fb5e0"/>
+ ${[0,.4,.8,1.2].map(d=>`<circle class="bub" style="animation-delay:${d}s;transform-box:fill-box" cx="${290+d*15}" cy="330" r="7" fill="#9ae8ff"/>`).join('')}
+ <g class="bd">${[0,1,2].map(i=>`<path d="M${300+i*20} ${150-i*10} q7 -7 14 0 q7 -7 14 0" stroke="#3a2412" stroke-width="3" fill="none"/>`).join('')}</g>
+ ${lbl(300,370,'Zamzam: water from Allah in the desert')}`,
+kaaba:()=>sky('#3a1e5c','#d98a5a')+css(`.br{animation:dr 6s ease-in infinite both}@keyframes dr{0%{transform:translateY(-260px);opacity:0}12%{transform:translateY(0);opacity:1}90%{opacity:1}100%{opacity:0}}`)+
+ `<path d="M0 310 Q300 290 600 310 V380 H0Z" fill="#b9783f"/>
+ ${[...Array(20)].map((_,i)=>{const r=Math.floor(i/5),c=i%5;return `<rect class="br" style="animation-delay:${i*.18}s" x="${220+c*32}" y="${280-r*30}" width="30" height="28" rx="3" fill="${(r+c)%2?'#5a4a3a':'#6d5a46'}"/>`}).join('')}
+ <rect x="230" y="320" width="34" height="18" rx="6" fill="#d7c39b"/><ellipse cx="240" cy="327" rx="5" ry="3" fill="#a88f63"/><ellipse cx="254" cy="327" rx="5" ry="3" fill="#a88f63"/>
+ ${lbl(300,60,'Raising the walls of the House of Allah')}`,
+yaqub:()=>sky('#140c26','#3d2463')+css(`.fl{animation:fk .9s ease-in-out infinite alternate;transform-origin:300px 250px}@keyframes fk{to{transform:scale(1.15,.9)}}`)+
+ [...Array(30)].map((_,i)=>`<circle class="tw" style="animation-delay:${(i%5)*.6}s" cx="${(i*97)%600}" cy="${(i*53)%180}" r="1.6" fill="#fff"/>`).join('')+
+ `${[...Array(12)].map((_,i)=>`<circle class="tw" style="animation-delay:${i*.25}s" cx="${120+i*33}" cy="${90+Math.sin(i/1.9)*25}" r="6" fill="#ffd977"/>`).join('')}
+ <path d="M0 320 Q300 300 600 320 V380 H0Z" fill="#2a1a3a"/>
+ <path d="M190 320 L300 200 L410 320Z" fill="#7a3f8e"/><path d="M300 200 L300 320" stroke="#5c2e6c" stroke-width="4"/>
+ <circle cx="300" cy="275" r="60" fill="#ffc65a" opacity=".25"/><path class="fl" d="M300 245 q14 18 0 34 q-14 -16 0 -34z" fill="#ffd977"/><rect x="290" y="279" width="20" height="10" fill="#d7a437"/>
+ ${lbl(300,40,'12 stars for 12 sons, one family of believers')}`
+};
+/* extra scenes ready for future volumes */
+Object.assign(S,{
+ship:()=>sky('#3b4f7a','#8fb3d9')+css(`.rk{animation:rk 3s ease-in-out infinite;transform-origin:300px 250px}@keyframes rk{50%{transform:rotate(-4deg) translateY(6px)}}.rn{animation:rn 1s linear infinite}@keyframes rn{to{transform:translateY(40px)}}.wv{animation:wv 3s linear infinite}@keyframes wv{to{transform:translateX(-80px)}}`)+
+ `${[...Array(40)].map((_,i)=>`<line class="rn" style="animation-delay:-${(i%10)/10}s" x1="${(i*53)%600}" y1="${(i*29)%200-40}" x2="${(i*53)%600-6}" y2="${(i*29)%200-20}" stroke="#dfe9ff" stroke-width="2" opacity=".6"/>`).join('')}
+ <g class="rk"><path d="M170 250 H430 L390 300 H210Z" fill="#8a5a33"/><rect x="230" y="200" width="140" height="50" rx="6" fill="#a8723f"/><rect x="250" y="212" width="20" height="16" fill="#ffd977"/><rect x="290" y="212" width="20" height="16" fill="#ffd977"/><rect x="330" y="212" width="20" height="16" fill="#ffd977"/></g>
+ <g class="wv"><path d="M-20 300 ${[...Array(10)].map(()=>'q20 -18 40 0 t40 0').join(' ')} V380 H-20Z" fill="#2a6fa3"/></g>
+ ${lbl(300,40,'A great ship on a stormy sea')}`,
+fire:()=>sky('#2b1640','#5a2d6e')+css(`.fl{animation:fk .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes fk{to{transform:scaleY(.85) scaleX(1.08)}}.fw{animation:fw 4s ease-in-out infinite alternate}@keyframes fw{from{opacity:0}to{opacity:1}}`)+
+ `<path d="M0 320 Q300 300 600 320 V380 H0Z" fill="#3a2440"/>
+ ${[...Array(9)].map((_,i)=>`<path class="fl" style="animation-delay:${i*.1}s" d="M${180+i*30} 320 q-20 -60 15 -${90+(i%3)*30} q35 ${60+(i%2)*20} 15 ${90+(i%3)*30}z" fill="${i%2?'#ff8a3d':'#ffc65a'}"/>`).join('')}
+ <g class="fw">${[...Array(8)].map((_,i)=>`<g transform="translate(${200+i*28} ${300-(i%2)*14})"><circle r="9" fill="#ff7aa8"/><circle r="4" fill="#ffe27a"/><rect x="-1.5" y="8" width="3" height="20" fill="#3e9455"/></g>`).join('')}</g>
+ ${lbl(300,40,'"O fire, be cool and safe"')}`,
+whale:()=>sky('#06324a','#0f6f8f')+css(`.sw{animation:sw 6s ease-in-out infinite}@keyframes sw{50%{transform:translate(30px,-10px)}}.bub{animation:bb 3s linear infinite}@keyframes bb{from{transform:translateY(0);opacity:1}to{transform:translateY(-200px);opacity:0}}`)+
+ `${[...Array(14)].map((_,i)=>`<circle class="bub" style="animation-delay:${(i*.4)%3}s" cx="${40+i*40}" cy="${330-(i%3)*20}" r="${3+i%4}" fill="#bff3ff" opacity=".7"/>`).join('')}
+ <g class="sw"><path d="M150 210 Q260 120 400 190 L470 150 L455 215 L480 270 L400 235 Q260 300 150 210Z" fill="#2b4f78"/><path d="M175 225 Q270 270 380 230" stroke="#9bc3e6" stroke-width="10" fill="none"/><circle cx="200" cy="195" r="6" fill="#fff"/></g>
+ <path d="M0 340 Q300 320 600 345 V380 H0Z" fill="#c9a96b"/>
+ ${lbl(300,40,'Darkness of the sea, the night and the whale')}`,
+well:()=>sky('#e89a55','#ffdca0')+css(`.bk{animation:bk 3s ease-in-out infinite}@keyframes bk{50%{transform:translateY(60px)}}`)+
+ `<path d="M0 300 Q300 270 600 300 V380 H0Z" fill="#c98a45"/>
+ <ellipse cx="300" cy="250" rx="80" ry="22" fill="#4a3424"/><path d="M220 250 V320 Q300 345 380 320 V250" fill="#8c6a4a"/><ellipse cx="300" cy="250" rx="66" ry="15" fill="#1d130c"/>
+ <path d="M230 250 V150 M370 250 V150 M220 150 H380" stroke="#6b4a2e" stroke-width="10"/><line x1="300" y1="150" x2="300" y2="200" stroke="#d9c39b" stroke-width="3"/><g class="bk"><rect x="288" y="200" width="24" height="22" rx="4" fill="#a8723f"/></g>
+ ${lbl(300,40,'A deep well in the desert')}`,
+night:S.yaqub
+});
+
+let ALL={stories:[],duas:[],quiz:[]},book='All',STORIES=[],DUAS=[],Q=[],cur=0,step=0,qi=0,score=0;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const scene=k=>(S[k]||S.night)();
+
+/* ---------- stories ---------- */
+function show(){const s=STORIES[cur];if(!s){$('stage').innerHTML='';$('stitle').textContent='No stories yet';$('steptxt').textContent='';return}
+ $('stage').innerHTML=`<svg viewBox="0 0 600 380" role="img" aria-label="${esc(s.title)}">${scene(s.scene)}</svg>`;
+ $('who').textContent=s.prophet;$('stitle').textContent=s.title;$('src').textContent=s.source||'';
+ [...$('shelf').children].forEach((b,i)=>b.setAttribute('aria-selected',i==cur));render();}
+function render(){const s=STORIES[cur];if(!s)return;const last=step==s.steps.length-1;
+ $('steps').innerHTML=s.steps.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ const p=$('steptxt');p.style.animation='none';p.offsetHeight;p.style.animation='';p.textContent=s.steps[step];
+ const L=$('lesson');L.hidden=!last;L.innerHTML=last?(s.lesson?`<b>Lesson for me:</b> ${esc(s.lesson)}<br>`:'')+(s.ask?`<b>Ask your child:</b> ${esc(s.ask)}`:''):'';
+ $('prev').disabled=step==0&&cur==0;$('next').textContent=last?(cur<STORIES.length-1?'Next story →':'Go to duas ↓'):'Next →';}
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;step=0;show();try{speechSynthesis.cancel()}catch(x){}});
+$('next').onclick=()=>{const s=STORIES[cur];if(!s)return;if(step<s.steps.length-1)step++;else if(cur<STORIES.length-1){cur++;step=0;show();$('shelf').children[cur].scrollIntoView({block:'nearest',inline:'center'});return}else{$('duas').scrollIntoView({behavior:'smooth'});return}render()};
+$('prev').onclick=()=>{if(step>0)step--;else if(cur>0){cur--;step=STORIES[cur].steps.length-1;show();return}render()};
+$('say').onclick=()=>speak($('steptxt').textContent);
+document.addEventListener('keydown',e=>{if(e.target.closest('.dua,.qbox,.books'))return;if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
+
+/* ---------- duas (progress saved by dua title) ---------- */
+let learned=[];try{learned=JSON.parse(localStorage.getItem('pd-learned2')||'[]')}catch(e){}
+const key=d=>d.title+'|'+d.prophet;
+function prog(){const n=DUAS.filter(d=>learned.includes(key(d))).length;DUAS.forEach((d,i)=>$('d'+i).classList.toggle('done',learned.includes(key(d))));
+ $('pcount').textContent=`${n} of ${DUAS.length} learned`+(DUAS.length&&n==DUAS.length?' — MashaAllah! 🌟':'');$('pbar').style.width=(DUAS.length?n/DUAS.length*100:0)+'%'}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.dua'),d=DUAS[+card.id.slice(1)],a=b.dataset.a;
+ if(a=='m'){const m=card.querySelector('.mean');m.hidden=!m.hidden;b.textContent=m.hidden?'Show meaning':'Hide meaning'}
+ if(a=='s')speak(d.meaning);
+ if(a=='l'){const k=key(d);learned=learned.includes(k)?learned.filter(x=>x!=k):[...learned,k];try{localStorage.setItem('pd-learned2',JSON.stringify(learned))}catch(x){}prog()}});
+
+/* ---------- quiz ---------- */
+function qshow(){const b=$('qbox');if(!Q.length){b.innerHTML='<h3>No questions for this book yet.</h3>';return}
+ if(qi>=Q.length){b.innerHTML=`<h3>You got ${score} out of ${Q.length}! ${score==Q.length?'MashaAllah, perfect! 🌙':'Great try — read the stories again!'}</h3><button class="b1" id="again">Play again</button>`;$('again').onclick=()=>{qi=0;score=0;qshow()};return}
+ const q=Q[qi];b.innerHTML=`<h3>${qi+1}. ${esc(q.question)}</h3><div class="opts">${q.options.map((x,i)=>`<button data-i="${i}">${esc(x)}</button>`).join('')}</div><div class="qfoot"><span>Score: ${score}</span><button class="b1" id="qn" hidden>Next question →</button></div>`;}
+$('qbox').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!b.parentNode.dataset.done){b.parentNode.dataset.done=1;const ans=Q[qi].answer,ok=+b.dataset.i==ans;if(ok)score++;b.classList.add(ok?'ok':'no');b.parentNode.children[ans]?.classList.add('ok');$('qn').hidden=false;$('qn').onclick=()=>{qi++;qshow()}}});
+
+/* ---------- book filter + build ---------- */
+function build(){const f=x=>book=='All'||x.book==book;
+ STORIES=ALL.stories.filter(f);DUAS=ALL.duas.filter(f);Q=ALL.quiz.filter(f);cur=0;step=0;qi=0;score=0;
+ $('pS').textContent=STORIES.length+' stories';$('pD').textContent=DUAS.length+' duas';$('pQ').textContent=Q.length+' quiz questions';
+ $('shelf').innerHTML=STORIES.map((s,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==0}" style="--c:${esc(s.color||'#ffc65a')}"><span class="dot"></span>${esc(s.title)}</button>`).join('');
+ $('grid').innerHTML=DUAS.map((d,i)=>`<article class="dua" id="d${i}" style="--c:${esc(d.color||'#8a4fb0')};--i:${i%12}">
+ <div class="tag">${esc(d.prophet)}</div><h3>${esc(d.title)}</h3>
+ <p class="ar" lang="ar">${esc(d.arabic)}</p><p class="tr">${esc(d.transliteration)}</p>
+ <div class="mean" hidden><b>Meaning:</b> ${esc(d.meaning)}</div>
+ ${d.when?`<div class="when"><b>When:</b> ${esc(d.when)}</div>`:''}<div class="src">${esc(d.source)}</div>
+ <div class="ctl"><button class="b2" data-a="m">Show meaning</button><button class="b2" data-a="s">🔊 Listen</button><button class="star" data-a="l">⭐ Learned</button></div></article>`).join('');
+ show();prog();qshow();}
+function books(){const names=[...new Set([...ALL.stories,...ALL.duas,...ALL.quiz].map(x=>x.book).filter(Boolean))];
+ const el=$('books');el.hidden=names.length<2;el.innerHTML=['All',...names].map(n=>`<button aria-pressed="${n==book}" data-b="${esc(n)}">${n=='All'?'All books':esc(n)}</button>`).join('');}
+$('books').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;book=b.dataset.b;books();build()});
+Promise.all(['stories','duas','quiz'].map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(n+'.json '+r.status);return r.json()})))
+ .then(([s,d,q])=>{ALL={stories:s,duas:d,quiz:q};books();build()})
+ .catch(err=>{$('stitle').textContent='Could not load the content';$('steptxt').textContent='Check the files in the data folder: '+err.message+'. A missing comma or quote in a .json file is the usual cause.';$('pcount').textContent=''});
+}
+</script>
+</body>
+</html>
